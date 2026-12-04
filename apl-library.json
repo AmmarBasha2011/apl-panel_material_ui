@@ -1,0 +1,20 @@
+{
+  "name": "panel_material_ui",
+  "package": "panel-material-ui",
+  "version": "1.0.0",
+  "title": "مكتبة panel_material_ui — مكتبة panel_material_ui للغة APL للغة APL",
+  "description": "مكتبة panel_material_ui للغة APL. كلمات عربية للغة APL تلف حزمة panel_material_ui.",
+  "entry": "panel_material_ui_funcs.py",
+  "license": "PSF-2.0",
+  "python": ">=3.9",
+  "requires": [
+    "panel-material-ui"
+  ],
+  "libraries": [],
+  "keywords": [
+    "apl",
+    "arabic",
+    "panel_material_ui"
+  ],
+  "homepage": "https://github.com/AmmarBasha2011/apl-panel_material_ui"
+}

@@ -1,0 +1,266 @@
+"""مولّد تلقائياً — مكتبة panel_material_ui لـ APL.
+
+مكتبة panel_material_ui للغة APL.
+
+كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية panel_material_ui، وتُرجم كل اسم إلى مسار
+Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
+"""
+
+import re
+
+PANEL_MATERIAL_UI_FUNCS = {
+    "بانيل_ماتيريال_وي_أساس_ماتيريال_كومبونينت": "panel_material_ui.base.MaterialComponent",
+    "بانيل_ماتيريال_وي_أساس_ماتيريال_كومبونينت_ابي": "panel_material_ui.base.MaterialComponent.api",
+    "بانيل_ماتيريال_وي_أساس_ماتيريال_كومبونينت_بريفيو": "panel_material_ui.base.MaterialComponent.preview",
+    "بانيل_ماتيريال_وي_أساس_ماتيريال_كومبونينت_ساف": "panel_material_ui.base.MaterialComponent.save",
+    "بانيل_ماتيريال_وي_أساس_ماتيريال_كومبونينت_سيرفير_دوك": "panel_material_ui.base.MaterialComponent.server_doc",
+    "بانيل_ماتيريال_وي_أساس_ماتيريال_كومبونينت_كونترولس": "panel_material_ui.base.MaterialComponent.controls",
+    "بانيل_ماتيريال_وي_بارام_سينجل_ملف_سيليكتور": "panel_material_ui.param.SingleFileSelector",
+    "بانيل_ماتيريال_وي_بارام_ليتيرال_ينبوت_تيبيد": "panel_material_ui.param.LiteralInputTyped",
+    "بانيل_ماتيريال_وي_بان_أساس_تيبوجرافي": "panel_material_ui.pane.base.Typography",
+    "بانيل_ماتيريال_وي_بان_أساس_تيبوجرافي_ابليس": "panel_material_ui.pane.base.Typography.applies",
+    "بانيل_ماتيريال_وي_بان_أساس_ماتيريال_بان_أساس": "panel_material_ui.pane.base.MaterialPaneBase",
+    "بانيل_ماتيريال_وي_تشات_ستيب_تشات_ستيب": "panel_material_ui.chat.step.ChatStep",
+    "بانيل_ماتيريال_وي_تشات_ستيب_تشات_ستيب_تدفق": "panel_material_ui.chat.step.ChatStep.stream",
+    "بانيل_ماتيريال_وي_تشات_فيد_تشات_فيد": "panel_material_ui.chat.feed.ChatFeed",
+    "بانيل_ماتيريال_وي_تشات_ميساج_تشات_ميساج": "panel_material_ui.chat.message.ChatMessage",
+    "بانيل_ماتيريال_وي_تشات_ميساج_ميساج_حالة": "panel_material_ui.chat.message.MessageState",
+    "بانيل_ماتيريال_وي_تشات_ينبوت_تشات_اري_ينبوت": "panel_material_ui.chat.input.ChatAreaInput",
+    "بانيل_ماتيريال_وي_تشات_ينبوت_تشات_اري_ينبوت_احذف_عند_اكتيون": "panel_material_ui.chat.input.ChatAreaInput.remove_on_action",
+    "بانيل_ماتيريال_وي_تشات_ينبوت_تشات_اري_ينبوت_تزامن": "panel_material_ui.chat.input.ChatAreaInput.sync",
+    "بانيل_ماتيريال_وي_تشات_ينبوت_تشات_اري_ينبوت_عند_اكتيون": "panel_material_ui.chat.input.ChatAreaInput.on_action",
+    "بانيل_ماتيريال_وي_تشات_ينبوت_تشات_اري_ينبوت_فوكوس": "panel_material_ui.chat.input.ChatAreaInput.focus",
+    "بانيل_ماتيريال_وي_تشات_ينتيرفاك_تشات_ينتيرفاك": "panel_material_ui.chat.interface.ChatInterface",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_اب_بار": "panel_material_ui.template.base.AppBar",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_باج": "panel_material_ui.template.base.Page",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_باج_جلب_روت": "panel_material_ui.template.base.Page.get_root",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_باج_ريسولف_ريساورسيس": "panel_material_ui.template.base.Page.resolve_resources",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_باج_ساف": "panel_material_ui.template.base.Page.save",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_باج_سيرفير_دوك": "panel_material_ui.template.base.Page.server_doc",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_بريكبوينت_سويتشير": "panel_material_ui.template.base.BreakpointSwitcher",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_ثيم_توجل": "panel_material_ui.template.base.ThemeToggle",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_ميتا": "panel_material_ui.template.base.Meta",
+    "بانيل_ماتيريال_وي_ثيم_جينيرات_باليت": "panel_material_ui.theme.generate_palette",
+    "بانيل_ماتيريال_وي_ثيم_رجب_2_هيكس": "panel_material_ui.theme.rgb2hex",
+    "بانيل_ماتيريال_وي_ثيم_لينير_جرادينت": "panel_material_ui.theme.linear_gradient",
+    "بانيل_ماتيريال_وي_ثيم_ماتيريال_ديسيجن": "panel_material_ui.theme.MaterialDesign",
+    "بانيل_ماتيريال_وي_ثيم_موي_افتراضي_ثيم": "panel_material_ui.theme.MuiDefaultTheme",
+    "بانيل_ماتيريال_وي_ثيم_موي_دارك_ثيم": "panel_material_ui.theme.MuiDarkTheme",
+    "بانيل_ماتيريال_وي_ثيم_هيكس_2_رجب": "panel_material_ui.theme.hex2rgb",
+    "بانيل_ماتيريال_وي_لياوت_أساس_اكورديون": "panel_material_ui.layout.base.Accordion",
+    "بانيل_ماتيريال_وي_لياوت_أساس_اليرت": "panel_material_ui.layout.base.Alert",
+    "بانيل_ماتيريال_وي_لياوت_أساس_بابير": "panel_material_ui.layout.base.Paper",
+    "بانيل_ماتيريال_وي_لياوت_أساس_بابير_ميكسين": "panel_material_ui.layout.base.PaperMixin",
+    "بانيل_ماتيريال_وي_لياوت_أساس_باكدروب": "panel_material_ui.layout.base.Backdrop",
+    "بانيل_ماتيريال_وي_لياوت_أساس_بوبوب": "panel_material_ui.layout.base.Popup",
+    "بانيل_ماتيريال_وي_لياوت_أساس_تابس": "panel_material_ui.layout.base.Tabs",
+    "بانيل_ماتيريال_وي_لياوت_أساس_جريد": "panel_material_ui.layout.base.Grid",
+    "بانيل_ماتيريال_وي_لياوت_أساس_دراوير": "panel_material_ui.layout.base.Drawer",
+    "بانيل_ماتيريال_وي_لياوت_أساس_دراوير_إنشاء_توجل": "panel_material_ui.layout.base.Drawer.create_toggle",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ديالوج": "panel_material_ui.layout.base.Dialog",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ديتيلس": "panel_material_ui.layout.base.Details",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ديتيلس_سيليكت": "panel_material_ui.layout.base.Details.select",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ديفيدير": "panel_material_ui.layout.base.Divider",
+    "بانيل_ماتيريال_وي_لياوت_أساس_رو": "panel_material_ui.layout.base.Row",
+    "بانيل_ماتيريال_وي_لياوت_أساس_عشري_بانيل": "panel_material_ui.layout.base.FloatPanel",
+    "بانيل_ماتيريال_وي_لياوت_أساس_فليكس_بوكس": "panel_material_ui.layout.base.FlexBox",
+    "بانيل_ماتيريال_وي_لياوت_أساس_فيد": "panel_material_ui.layout.base.Feed",
+    "بانيل_ماتيريال_وي_لياوت_أساس_فيد_سكرول_إلى_لاتيست": "panel_material_ui.layout.base.Feed.scroll_to_latest",
+    "بانيل_ماتيريال_وي_لياوت_أساس_كارد": "panel_material_ui.layout.base.Card",
+    "بانيل_ماتيريال_وي_لياوت_أساس_كارد_سيليكت": "panel_material_ui.layout.base.Card.select",
+    "بانيل_ماتيريال_وي_لياوت_أساس_كولومن": "panel_material_ui.layout.base.Column",
+    "بانيل_ماتيريال_وي_لياوت_أساس_كولومن_سكرول_إلى": "panel_material_ui.layout.base.Column.scroll_to",
+    "بانيل_ماتيريال_وي_لياوت_أساس_كولومن_عند_كليك": "panel_material_ui.layout.base.Column.on_click",
+    "بانيل_ماتيريال_وي_لياوت_أساس_كونتينير": "panel_material_ui.layout.base.Container",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ديناميك_ناميد_قائمة_ليك": "panel_material_ui.layout.base.MaterialDynamicNamedListLike",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_غلاف": "panel_material_ui.layout.base.MaterialWrapper",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_قائمة_ليك": "panel_material_ui.layout.base.MaterialListLike",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_لياوت": "panel_material_ui.layout.base.MaterialLayout",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ناميد_قائمة_ليك": "panel_material_ui.layout.base.MaterialNamedListLike",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ناميد_قائمة_ليك_أدرج": "panel_material_ui.layout.base.MaterialNamedListLike.insert",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ناميد_قائمة_ليك_ألحق": "panel_material_ui.layout.base.MaterialNamedListLike.append",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ناميد_قائمة_ليك_احذف": "panel_material_ui.layout.base.MaterialNamedListLike.remove",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ناميد_قائمة_ليك_اسحب": "panel_material_ui.layout.base.MaterialNamedListLike.pop",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ناميد_قائمة_ليك_اعكس": "panel_material_ui.layout.base.MaterialNamedListLike.reverse",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ناميد_قائمة_ليك_امسح": "panel_material_ui.layout.base.MaterialNamedListLike.clear",
+    "بانيل_ماتيريال_وي_لياوت_أساس_ماتيريال_ناميد_قائمة_ليك_مدّد": "panel_material_ui.layout.base.MaterialNamedListLike.extend",
+    "بانيل_ماتيريال_وي_نوتيفيكاتيونس_موي_نوتيفيكاتيون": "panel_material_ui.notifications.MuiNotification",
+    "بانيل_ماتيريال_وي_نوتيفيكاتيونس_نوتيفيكاتيون_اري": "panel_material_ui.notifications.NotificationArea",
+    "بانيل_ماتيريال_وي_نوتيفيكاتيونس_نوتيفيكاتيون_اري_امسح": "panel_material_ui.notifications.NotificationArea.clear",
+    "بانيل_ماتيريال_وي_نوتيفيكاتيونس_نوتيفيكاتيون_اري_ديمو": "panel_material_ui.notifications.NotificationArea.demo",
+    "بانيل_ماتيريال_وي_نوتيفيكاتيونس_نوتيفيكاتيون_اري_سيند": "panel_material_ui.notifications.NotificationArea.send",
+    "بانيل_ماتيريال_وي_ورابيرس_أساس_بادج": "panel_material_ui.wrappers.base.Badge",
+    "بانيل_ماتيريال_وي_ورابيرس_أساس_ترانسيتيون": "panel_material_ui.wrappers.base.Transition",
+    "بانيل_ماتيريال_وي_ورابيرس_أساس_تولتيب": "panel_material_ui.wrappers.base.Tooltip",
+    "بانيل_ماتيريال_وي_ورابيرس_أساس_سكيليتون": "panel_material_ui.wrappers.base.Skeleton",
+    "بانيل_ماتيريال_وي_ورابيرس_أساس_غلاف": "panel_material_ui.wrappers.base.Wrapper",
+    "بانيل_ماتيريال_وي_ورابيرس_أساس_كليكابل": "panel_material_ui.wrappers.base.Clickable",
+    "بانيل_ماتيريال_وي_ورابيرس_أساس_كليكابل_عند_كليك": "panel_material_ui.wrappers.base.Clickable.on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_أساس_ماتيريال_ويدجيت": "panel_material_ui.widgets.base.MaterialWidget",
+    "بانيل_ماتيريال_وي_ويدجيتس_أساس_ماتيريال_ويدجيت_فروم_بارام": "panel_material_ui.widgets.base.MaterialWidget.from_param",
+    "بانيل_ماتيريال_وي_ويدجيتس_أساس_ماتيريال_ويدجيت_فوكوس": "panel_material_ui.widgets.base.MaterialWidget.focus",
+    "بانيل_ماتيريال_وي_ويدجيتس_بلير_بلير": "panel_material_ui.widgets.player.Player",
+    "بانيل_ماتيريال_وي_ويدجيتس_بلير_ديسكريت_بلير": "panel_material_ui.widgets.player.DiscretePlayer",
+    "بانيل_ماتيريال_وي_ويدجيتس_بوتون_بوتون": "panel_material_ui.widgets.button.Button",
+    "بانيل_ماتيريال_وي_ويدجيتس_بوتون_بوتون_عند_كليك": "panel_material_ui.widgets.button.Button.on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_بوتون_تشيب": "panel_material_ui.widgets.button.Chip",
+    "بانيل_ماتيريال_وي_ويدجيتس_بوتون_تشيب_عند_كليك": "panel_material_ui.widgets.button.Chip.on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_بوتون_توجل": "panel_material_ui.widgets.button.Toggle",
+    "بانيل_ماتيريال_وي_ويدجيتس_بوتون_فاب": "panel_material_ui.widgets.button.Fab",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_تاريخ_سليدير": "panel_material_ui.widgets.slider.DateSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_تاريخ_مدى_سليدير": "panel_material_ui.widgets.slider.DateRangeSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_تاريخ_ووقت_سليدير": "panel_material_ui.widgets.slider.DatetimeSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_تاريخ_ووقت_مدى_سليدير": "panel_material_ui.widgets.slider.DatetimeRangeSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_ديسكريت_سليدير": "panel_material_ui.widgets.slider.DiscreteSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_راتينج": "panel_material_ui.widgets.slider.Rating",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_صحيح_سليدير": "panel_material_ui.widgets.slider.IntSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_صحيح_مدى_سليدير": "panel_material_ui.widgets.slider.IntRangeSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_عشري_سليدير": "panel_material_ui.widgets.slider.FloatSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_مدى_سليدير": "panel_material_ui.widgets.slider.RangeSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_يديتابل_صحيح_سليدير": "panel_material_ui.widgets.slider.EditableIntSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_يديتابل_صحيح_مدى_سليدير": "panel_material_ui.widgets.slider.EditableIntRangeSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_يديتابل_عشري_سليدير": "panel_material_ui.widgets.slider.EditableFloatSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سليدير_يديتابل_مدى_سليدير": "panel_material_ui.widgets.slider.EditableRangeSlider",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_اوتوكومبليت_ينبوت": "panel_material_ui.widgets.select.AutocompleteInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_اوتوكومبليت_ينبوت_كلون": "panel_material_ui.widgets.select.AutocompleteInput.clone",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_بيل": "panel_material_ui.widgets.select.Pill",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_تشيك_بوتون_جمّع": "panel_material_ui.widgets.select.CheckButtonGroup",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_تشيك_بوكس_جمّع": "panel_material_ui.widgets.select.CheckBoxGroup",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_توجل_جمّع": "panel_material_ui.widgets.select.ToggleGroup",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_راديو_بوتون_جمّع": "panel_material_ui.widgets.select.RadioButtonGroup",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_راديو_بوكس_جمّع": "panel_material_ui.widgets.select.RadioBoxGroup",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_سيليكت": "panel_material_ui.widgets.select.Select",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_كروس_سيليكتور": "panel_material_ui.widgets.select.CrossSelector",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_ماتيريال_سينجل_سيليكت_أساس": "panel_material_ui.widgets.select.MaterialSingleSelectBase",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_ماتيريال_مولتي_سيليكت_أساس": "panel_material_ui.widgets.select.MaterialMultiSelectBase",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_مولتي_بيل": "panel_material_ui.widgets.select.MultiPill",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_مولتي_تشويك": "panel_material_ui.widgets.select.MultiChoice",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_مولتي_سيليكت": "panel_material_ui.widgets.select.MultiSelect",
+    "بانيل_ماتيريال_وي_ويدجيتس_سيليكت_نيستيد_سيليكت": "panel_material_ui.widgets.select.NestedSelect",
+    "بانيل_ماتيريال_وي_ويدجيتس_كولور_طبّق_كولور_طبّق": "panel_material_ui.widgets.color_map.ColorMap",
+    "بانيل_ماتيريال_وي_ويدجيتس_ملف_سيليكتور_ملف_سيليكتور": "panel_material_ui.widgets.file_selector.FileSelector",
+    "بانيل_ماتيريال_وي_ويدجيتس_ميسك_ملف_دونلود": "panel_material_ui.widgets.misc.FileDownload",
+    "بانيل_ماتيريال_وي_ويدجيتس_ميسك_ملف_دونلود_ترانسفير": "panel_material_ui.widgets.misc.FileDownload.transfer",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_باجيناتيون": "panel_material_ui.widgets.menus.Pagination",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_باجيناتيون_باجينات": "panel_material_ui.widgets.menus.Pagination.paginate",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_بريدكرومبس": "panel_material_ui.widgets.menus.Breadcrumbs",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_بريدكرومبس_أساس": "panel_material_ui.widgets.menus.BreadcrumbsBase",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_تاب_مينو": "panel_material_ui.widgets.menus.TabMenu",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_تري": "panel_material_ui.widgets.menus.Tree",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_تري_ليك_أساس": "panel_material_ui.widgets.menus.TreeLikeBase",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_تري_ليك_أساس_احذف_عند_اكتيون": "panel_material_ui.widgets.menus.TreeLikeBase.remove_on_action",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_تري_ليك_أساس_توجل_اكتيون": "panel_material_ui.widgets.menus.TreeLikeBase.toggle_action",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_تري_ليك_أساس_عند_اكتيون": "panel_material_ui.widgets.menus.TreeLikeBase.on_action",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_سبيد_ديال": "panel_material_ui.widgets.menus.SpeedDial",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_ستيبير_مينو": "panel_material_ui.widgets.menus.StepperMenu",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_ستيبير_مينو_التالي": "panel_material_ui.widgets.menus.StepperMenu.next",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_ستيبير_مينو_باك": "panel_material_ui.widgets.menus.StepperMenu.back",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_ستيبير_مينو_ريسيت": "panel_material_ui.widgets.menus.StepperMenu.reset",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_قسّم_بوتون": "panel_material_ui.widgets.menus.SplitButton",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_مينو_أساس": "panel_material_ui.widgets.menus.MenuBase",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_مينو_أساس_احذف_عند_كليك": "panel_material_ui.widgets.menus.MenuBase.remove_on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_مينو_أساس_حدّث_عنصر": "panel_material_ui.widgets.menus.MenuBase.update_item",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_مينو_أساس_عند_كليك": "panel_material_ui.widgets.menus.MenuBase.on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_مينو_بار": "panel_material_ui.widgets.menus.MenuBar",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_مينو_بوتون": "panel_material_ui.widgets.menus.MenuButton",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_مينو_توجل": "panel_material_ui.widgets.menus.MenuToggle",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_مينو_قائمة": "panel_material_ui.widgets.menus.MenuList",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_نيستيد_بريدكرومبس": "panel_material_ui.widgets.menus.NestedBreadcrumbs",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_نيستيد_مينو_أساس": "panel_material_ui.widgets.menus.NestedMenuBase",
+    "بانيل_ماتيريال_وي_ويدجيتس_يكون_افاتار": "panel_material_ui.widgets.icon.Avatar",
+    "بانيل_ماتيريال_وي_ويدجيتس_يكون_افاتار_جس_عند_كليك": "panel_material_ui.widgets.icon.Avatar.js_on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_يكون_افاتار_عند_كليك": "panel_material_ui.widgets.icon.Avatar.on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_يكون_توجل_يكون": "panel_material_ui.widgets.icon.ToggleIcon",
+    "بانيل_ماتيريال_وي_ويدجيتس_يكون_يكون_بوتون": "panel_material_ui.widgets.icon.IconButton",
+    "بانيل_ماتيريال_وي_ويدجيتس_يكون_يكون_بوتون_جس_عند_كليك": "panel_material_ui.widgets.icon.IconButton.js_on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_يكون_يكون_بوتون_جسكالباك": "panel_material_ui.widgets.icon.IconButton.jscallback",
+    "بانيل_ماتيريال_وي_ويدجيتس_يكون_يكون_بوتون_عند_كليك": "panel_material_ui.widgets.icon.IconButton.on_click",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_اري_ينبوت": "panel_material_ui.widgets.input.ArrayInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_باسورد_ينبوت": "panel_material_ui.widgets.input.PasswordInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_تاريخ_بيكير": "panel_material_ui.widgets.input.DatePicker",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_تاريخ_مدى_بيكير": "panel_material_ui.widgets.input.DateRangePicker",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_تاريخ_ووقت_بيكير": "panel_material_ui.widgets.input.DatetimePicker",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_تاريخ_ووقت_مدى_بيكير": "panel_material_ui.widgets.input.DatetimeRangePicker",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_تاريخ_ووقت_مدى_ينبوت": "panel_material_ui.widgets.input.DatetimeRangeInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_تاريخ_ووقت_ينبوت": "panel_material_ui.widgets.input.DatetimeInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_تشيكبوكس": "panel_material_ui.widgets.input.Checkbox",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_رقم_ينبوت": "panel_material_ui.widgets.input.NumberInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ستاتيك_نص": "panel_material_ui.widgets.input.StaticText",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_سويتش": "panel_material_ui.widgets.input.Switch",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_صحيح_ينبوت": "panel_material_ui.widgets.input.IntInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_صف_ينبوت": "panel_material_ui.widgets.input.TupleInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_عشري_ينبوت": "panel_material_ui.widgets.input.FloatInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_قائمة_ينبوت": "panel_material_ui.widgets.input.ListInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_قاموس_ينبوت": "panel_material_ui.widgets.input.DictInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_كولور_بيكير": "panel_material_ui.widgets.input.ColorPicker",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ليتيرال_ينبوت": "panel_material_ui.widgets.input.LiteralInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ماتيريال_ينبوت_ويدجيت": "panel_material_ui.widgets.input.MaterialInputWidget",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ملف_ينبوت": "panel_material_ui.widgets.input.FileInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ملف_ينبوت_امسح": "panel_material_ui.widgets.input.FileInput.clear",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ملف_ينبوت_ساف": "panel_material_ui.widgets.input.FileInput.save",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ملف_ينبوت_عرض": "panel_material_ui.widgets.input.FileInput.view",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ملف_ينبوت_وبجيكت": "panel_material_ui.widgets.input.FileInput.object",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_ميسينج_ملف_مقطع_خطأ": "panel_material_ui.widgets.input.MissingFileChunkError",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_نص_اري_ينبوت": "panel_material_ui.widgets.input.TextAreaInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_نص_ينبوت": "panel_material_ui.widgets.input.TextInput",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينبوت_وقت_بيكير": "panel_material_ui.widgets.input.TimePicker",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينديكاتورس_سيركولار_بروجريس": "panel_material_ui.widgets.indicators.CircularProgress",
+    "بانيل_ماتيريال_وي_ويدجيتس_ينديكاتورس_لينير_بروجريس": "panel_material_ui.widgets.indicators.LinearProgress",
+}
+
+PANEL_MATERIAL_UI_CONSTS = {
+    "بانيل_ماتيريال_وي_PANEL_ديسيجن_HOOKS": "panel_material_ui.PANEL_DESIGN_HOOKS",
+    "بانيل_ماتيريال_وي_بارام_PANEL_ديسيجن_HOOKS": "panel_material_ui.param.PANEL_DESIGN_HOOKS",
+    "بانيل_ماتيريال_وي_بان_PANEL_ديسيجن_HOOKS": "panel_material_ui.pane.PANEL_DESIGN_HOOKS",
+    "بانيل_ماتيريال_وي_بان_أساس_PANEL_ديسيجن_HOOKS": "panel_material_ui.pane.base.PANEL_DESIGN_HOOKS",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_APPLE_ICON_VAR": "panel_material_ui.template.base.APPLE_ICON_VAR",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_THEME_ماناجيد_VAR": "panel_material_ui.template.base.THEME_MANAGED_VAR",
+    "بانيل_ماتيريال_وي_تيمبلات_أساس_فافيكون_VAR": "panel_material_ui.template.base.FAVICON_VAR",
+    "بانيل_ماتيريال_وي_ثيم_APPLE_ICON_VAR": "panel_material_ui.theme.APPLE_ICON_VAR",
+    "بانيل_ماتيريال_وي_ثيم_CDN_DIST": "panel_material_ui.theme.CDN_DIST",
+    "بانيل_ماتيريال_وي_ثيم_PANEL_ديسيجن_HOOKS": "panel_material_ui.theme.PANEL_DESIGN_HOOKS",
+    "بانيل_ماتيريال_وي_ثيم_THEME_ماناجيد_VAR": "panel_material_ui.theme.THEME_MANAGED_VAR",
+    "بانيل_ماتيريال_وي_ثيم_فافيكون_VAR": "panel_material_ui.theme.FAVICON_VAR",
+    "بانيل_ماتيريال_وي_ثيم_ماتيريال_UI_ICONS": "panel_material_ui.theme.MATERIAL_UI_ICONS",
+    "بانيل_ماتيريال_وي_لياوت_أساس_CDN_DIST": "panel_material_ui.layout.base.CDN_DIST",
+    "بانيل_ماتيريال_وي_نوتيفيكاتيونس_BOKEH_GE_3_8": "panel_material_ui.notifications.BOKEH_GE_3_8",
+    "بانيل_ماتيريال_وي_ويدجيتس_مينوس_DRAG_TYPE": "panel_material_ui.widgets.menus.DRAG_TYPE",
+}
+
+IMPORT_MODULES = ['panel_material_ui', 'panel_material_ui.base', 'panel_material_ui.chat.feed', 'panel_material_ui.chat.input', 'panel_material_ui.chat.interface', 'panel_material_ui.chat.message', 'panel_material_ui.chat.step', 'panel_material_ui.layout.base', 'panel_material_ui.notifications', 'panel_material_ui.pane', 'panel_material_ui.pane.base', 'panel_material_ui.param', 'panel_material_ui.template.base', 'panel_material_ui.theme', 'panel_material_ui.widgets.base', 'panel_material_ui.widgets.button', 'panel_material_ui.widgets.color_map', 'panel_material_ui.widgets.file_selector', 'panel_material_ui.widgets.icon', 'panel_material_ui.widgets.indicators', 'panel_material_ui.widgets.input', 'panel_material_ui.widgets.menus', 'panel_material_ui.widgets.misc', 'panel_material_ui.widgets.player', 'panel_material_ui.widgets.select', 'panel_material_ui.widgets.slider', 'panel_material_ui.wrappers.base']
+IMPORT_CHECK = r"(?<![\w.])(?:panel_material_ui)\."
+IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
+
+PANEL_MATERIAL_UI_HELP = [
+    "# panel_material_ui - مكتبة panel_material_ui للغة APL",
+]
+
+_PANEL_MATERIAL_UI_TOKEN = re.compile(
+    r"(?P<dot>\.)?"
+    r"(?P<word>(?!\d)[\w\u064B-\u065F\u0670]+)"
+    r"(?P<open>\s*\()?"
+)
+
+USER_NAMES = set()
+
+
+def _panel_material_ui_replace(match):
+    dot = match.group("dot")
+    word = match.group("word")
+    open_paren = match.group("open")
+    if word in USER_NAMES:
+        return match.group(0)
+    if dot:
+        return match.group(0)
+    if word in PANEL_MATERIAL_UI_CONSTS:
+        return PANEL_MATERIAL_UI_CONSTS[word]
+    if word in PANEL_MATERIAL_UI_FUNCS:
+        return PANEL_MATERIAL_UI_FUNCS[word] + (open_paren or "")
+    return match.group(0)
+
+
+def PANEL_MATERIAL_UI_SUBSTITUTE(text):
+    """يترجم كلمات المكتبة في نص واحد ويُرجع المترجم."""
+    if not text:
+        return text
+    return _PANEL_MATERIAL_UI_TOKEN.sub(_panel_material_ui_replace, text)
