@@ -1,3 +1,5 @@
+Last updated: 2026-12-04
+
 # مكتبة panel_material_ui للغة APL
 
 مكتبة panel_material_ui للغة APL. كلمات عربية للغة APL تلف حزمة Python الحقيقية `panel_material_ui`.
